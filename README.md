@@ -22,6 +22,32 @@ Use question and context for the two variables containing the LLM inputs: questi
 Store the actual text answer in answer.
 Summarize the last review in the dataset, into approximately 50-55 tokens long. Store it in the variable summarized_text.
 
+## Environment Setup
+
+To set up the environment, please follow these steps:
+
+1.  **Clone the repository**:
+    ```bash
+    git clone https://github.com/YOUR_USERNAME/Analyzing-Car-Reviews-with-LLMs.git
+    cd Analyzing-Car-Reviews-with-LLMs
+    ```
+2.  **Create and activate a virtual environment** (recommended):
+    ```bash
+    python -m venv venv
+    # On Windows
+    .\\venv\\Scripts\\activate
+    # On macOS/Linux
+    source venv/bin/activate
+    ```
+3.  **Install the required dependencies**:
+    ```bash
+    pip install -r requirements.txt
+    ```
+4.  **Run the Jupyter Notebook**:
+    ```bash
+    jupyter notebook notebooks/prototype.ipynb
+    ```
+
 How to approach the project
 1. Classify car reviews
 
@@ -42,12 +68,25 @@ Ask a question about a car review
 4
 Summarize and analyze a car review
 
-![image](car.jpeg)
+![image](image/car.jpeg)
 
 **Car-ing is sharing**, an auto dealership company for car sales and rental, is taking their services to the next level thanks to **Large Language Models (LLMs)**.
 
 As their newly recruited AI and NLP developer, you've been asked to prototype a chatbot app with multiple functionalities that not only assist customers but also provide support to human agents in the company.
 
 The solution should receive textual prompts and use a variety of pre-trained Hugging Face LLMs to respond to a series of tasks, e.g. classifying the sentiment in a car’s text review, answering a customer question, summarizing or translating text, etc.
+
+## What I Did in this Project
+
+In this project, I explored the application of pre-trained Large Language Models (LLMs) from the Hugging Face Hub to address various natural language processing (NLP) tasks relevant to a fictional car dealership. The core of this project is demonstrated in the `notebooks/prototype.ipynb` Jupyter Notebook.
+
+The main objectives and implementations included:
+
+*   **Sentiment Analysis**: Classified car reviews into positive or negative sentiment using a `distilbert-base-uncased-finetuned-sst-2-english` model and evaluated its accuracy and F1 score.
+*   **Translation**: Translated car review text from English to Spanish using the `Helsinki-NLP/opus-mt-en-es` model. During this process, an `OSError` related to model loading due to a malformed URL was identified. This issue typically requires ensuring the correct model path or URL scheme is provided to the `pipeline` function.
+*   **Extractive Question Answering (QA)**: Employed the `deepset/minilm-uncased-squad2` model to answer specific questions based on car review contexts.
+*   **Summarization**: Summarized lengthy car reviews into concise text using the `cnicu/t5-small-booksum` model.
+
+This project serves as a practical prototype, showcasing the capabilities of LLMs in enhancing customer interaction and internal operations for an auto dealership.
 
 
