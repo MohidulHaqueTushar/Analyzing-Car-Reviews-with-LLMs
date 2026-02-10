@@ -42,7 +42,7 @@ Systems based on this approach can be applied to:
 
 ## Environment Setup
 
-Two environment setup options are provided: **Conda** (recommended) and **Python venv**.
+Two environment setup options are provided: **Conda**.
 
 ---
 
